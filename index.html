@@ -11,10 +11,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --white: #ffffff;
-  --glass: rgba(255,255,255,.035);
-  --border: rgba(255,255,255,.18);
-  --muted: rgba(255,255,255,.52);
+  --branco: #fff;
+  --suave: rgba(255,255,255,.48);
+  --borda: rgba(255,255,255,.17);
 }
 
 * {
@@ -26,35 +25,42 @@
 body {
   min-height: 100vh;
   background: #000;
-  color: var(--white);
-  font-family: 'Inter', sans-serif;
+  color: white;
+  font-family: Inter, sans-serif;
+  padding-bottom: 160px;
   overflow-x: hidden;
-  padding-bottom: 130px;
 }
 
-/* REFLEXOS DO VIDRO */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  pointer-events: none;
   z-index: -1;
+  pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% -20%, rgba(255,255,255,.10), transparent 55%),
-    radial-gradient(ellipse at 100% 100%, rgba(255,255,255,.035), transparent 40%);
+    radial-gradient(ellipse at 50% -20%,rgba(255,255,255,.10),transparent 55%),
+    radial-gradient(ellipse at 100% 100%,rgba(255,255,255,.035),transparent 40%);
 }
 
-/* EFEITO LIQUID GLASS */
+button, input {
+  font-family: inherit;
+  color: white;
+}
+
+button {
+  cursor: pointer;
+}
+
 .glass {
-  position: relative;
   background: rgba(255,255,255,.025);
-  border: 1px solid rgba(255,255,255,.18);
+  border: 1px solid var(--borda);
   backdrop-filter: blur(35px) saturate(180%);
   -webkit-backdrop-filter: blur(35px) saturate(180%);
   box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.20),
+    inset 0 1px 1px rgba(255,255,255,.19),
     inset 0 -1px 1px rgba(255,255,255,.035),
-    0 15px 45px rgba(0,0,0,.45);
+    0 15px 45px rgba(0,0,0,.4);
+  position: relative;
   overflow: hidden;
 }
 
@@ -63,34 +69,11 @@ body::before {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(
-    135deg,
-    rgba(255,255,255,.13),
-    transparent 28%,
-    transparent 70%,
-    rgba(255,255,255,.035)
-  );
-}
-
-.glass::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 8%;
-  width: 84%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,.55),
-    transparent
-  );
-  pointer-events: none;
+  background: linear-gradient(135deg,rgba(255,255,255,.11),transparent 35%,transparent 75%,rgba(255,255,255,.035));
 }
 
 header {
-  width: min(1100px, 92%);
+  width: min(1050px,92%);
   margin: auto;
   padding: 25px 0;
   display: flex;
@@ -99,45 +82,54 @@ header {
 }
 
 .logo {
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 800;
   letter-spacing: -1px;
 }
 
 .logo span {
-  color: rgba(255,255,255,.48);
+  color: rgba(255,255,255,.43);
 }
 
 .status {
-  font-size: 11px;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 8px 12px;
+  border: 1px solid var(--borda);
   border-radius: 30px;
+  padding: 8px 12px;
+  font-size: 10px;
+  color: var(--suave);
   background: rgba(255,255,255,.025);
 }
 
 main {
-  width: min(850px, 92%);
-  margin: 65px auto 0;
+  width: min(850px,92%);
+  margin: 55px auto 0;
 }
 
-.hero {
-  margin-bottom: 35px;
+.page {
+  display: none;
+  animation: aparecer .3s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes aparecer {
+  from {opacity:0; transform:translateY(7px)}
+  to {opacity:1; transform:translateY(0)}
 }
 
 .eyebrow {
-  color: var(--muted);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
+  color: var(--suave);
+  margin-bottom: 16px;
 }
 
 h1 {
-  font-size: clamp(38px, 8vw, 65px);
-  letter-spacing: -4px;
+  font-size: clamp(39px,8vw,65px);
   line-height: 1.05;
+  letter-spacing: -4px;
   font-weight: 800;
 }
 
@@ -146,27 +138,27 @@ h1 span {
 }
 
 .description {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 17px;
+  color: var(--suave);
+  font-size: 13px;
   line-height: 1.7;
+  margin-top: 17px;
 }
 
 .search-area {
   display: flex;
-  gap: 12px;
-  margin: 30px 0 18px;
+  gap: 10px;
+  margin: 30px 0 25px;
 }
 
 .search-box {
   flex: 1;
   min-width: 0;
+  height: 53px;
+  border-radius: 15px;
+  padding: 0 15px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 18px;
-  height: 55px;
-  border-radius: 16px;
+  gap: 10px;
 }
 
 .search-box input {
@@ -174,102 +166,79 @@ h1 span {
   background: transparent;
   border: none;
   outline: none;
-  color: white;
-  font: inherit;
   font-size: 13px;
 }
 
 .search-box input::placeholder {
-  color: rgba(255,255,255,.38);
+  color: rgba(255,255,255,.35);
 }
 
-button {
-  color: white;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.upload-btn {
-  position: relative;
+.add-button {
   border: 1px solid rgba(255,255,255,.28);
-  background: rgba(255,255,255,.10);
-  border-radius: 16px;
-  padding: 0 20px;
-  font-size: 13px;
+  border-radius: 15px;
+  background: rgba(255,255,255,.09);
+  padding: 0 17px;
+  font-size: 12px;
   font-weight: 600;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.18);
-  transition: .25s;
+  transition: .2s;
 }
 
-.upload-btn:hover {
+.add-button:hover {
   background: rgba(255,255,255,.18);
-  transform: translateY(-2px);
 }
 
 .section-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 35px 2px 15px;
+  margin: 30px 2px 15px;
 }
 
 .section-heading h2 {
   font-size: 15px;
-  font-weight: 600;
 }
 
 .counter {
-  color: var(--muted);
-  font-size: 12px;
+  color: var(--suave);
+  font-size: 11px;
 }
 
 .audio-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .audio-card {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 15px;
-  min-height: 82px;
+  gap: 12px;
+  min-height: 78px;
+  padding: 13px;
   border-radius: 18px;
   background: rgba(255,255,255,.025);
   border: 1px solid rgba(255,255,255,.15);
-  backdrop-filter: blur(28px) saturate(170%);
-  -webkit-backdrop-filter: blur(28px) saturate(170%);
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.12),
-    0 10px 30px rgba(0,0,0,.25);
-  transition: .25s;
+  backdrop-filter: blur(25px) saturate(170%);
+  -webkit-backdrop-filter: blur(25px) saturate(170%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.25);
+  transition: .2s;
 }
 
 .audio-card:hover {
-  border-color: rgba(255,255,255,.32);
-  background: rgba(255,255,255,.045);
-  transform: translateY(-2px);
+  background: rgba(255,255,255,.05);
+  border-color: rgba(255,255,255,.3);
 }
 
 .cover {
-  width: 48px;
-  height: 48px;
+  width: 47px;
+  height: 47px;
   flex-shrink: 0;
+  border-radius: 13px;
   display: grid;
   place-items: center;
-  border-radius: 13px;
-  background: linear-gradient(145deg, rgba(255,255,255,.15), rgba(255,255,255,.015));
-  border: 1px solid rgba(255,255,255,.22);
-  box-shadow: inset 0 1px 2px rgba(255,255,255,.2);
-}
-
-.cover svg {
-  width: 21px;
-  height: 21px;
+  background: linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.015));
+  border: 1px solid rgba(255,255,255,.2);
+  font-size: 20px;
 }
 
 .audio-info {
@@ -278,84 +247,179 @@ button {
 }
 
 .audio-info h3 {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  overflow: hidden;
   white-space: nowrap;
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .audio-info p {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 7px;
+  color: var(--suave);
+  font-size: 10px;
+  margin-top: 6px;
 }
 
-.play-btn {
-  width: 39px;
-  height: 39px;
-  flex-shrink: 0;
+.icon-button {
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.25);
-  background: rgba(255,255,255,.10);
-  display: grid;
-  place-items: center;
-  transition: .2s;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.07);
+  flex-shrink: 0;
+  font-size: 15px;
 }
 
-.play-btn:hover {
-  background: rgba(255,255,255,.22);
+.icon-button:hover {
+  background: rgba(255,255,255,.2);
 }
 
-.delete-btn {
+.favorite-button {
   background: transparent;
   border: none;
+  font-size: 18px;
   color: rgba(255,255,255,.45);
-  font-size: 19px;
-  padding: 5px;
+  padding: 4px;
 }
 
-.delete-btn:hover {
+.favorite-button.selected {
   color: white;
 }
 
+.delete-button {
+  background: transparent;
+  border: none;
+  color: var(--suave);
+  font-size: 19px;
+  padding: 3px;
+}
+
 .empty {
-  padding: 50px 20px;
-  text-align: center;
-  border-radius: 20px;
   border: 1px dashed rgba(255,255,255,.18);
-  color: var(--muted);
-  font-size: 13px;
+  border-radius: 19px;
+  padding: 45px 15px;
+  text-align: center;
+  color: var(--suave);
+  font-size: 12px;
   line-height: 1.8;
 }
 
 .empty strong {
   display: block;
   color: white;
-  font-size: 15px;
-  margin-bottom: 8px;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.page-title {
+  font-size: 29px;
+  letter-spacing: -1.5px;
+  margin-bottom: 9px;
+}
+
+.page-description {
+  color: var(--suave);
+  font-size: 12px;
+  margin-bottom: 27px;
+  line-height: 1.6;
+}
+
+.setting-card {
+  border-radius: 17px;
+  padding: 18px;
+  margin-bottom: 12px;
+  background: rgba(255,255,255,.025);
+  border: 1px solid var(--borda);
+}
+
+.setting-card h3 {
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.setting-card p {
+  font-size: 11px;
+  color: var(--suave);
+  line-height: 1.6;
+}
+
+.setting-action {
+  margin-top: 13px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 11px;
+}
+
+.navigation {
+  position: fixed;
+  z-index: 20;
+  bottom: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px,94%);
+  border-radius: 20px;
+  padding: 9px 5px;
+  display: flex;
+  justify-content: space-around;
+  gap: 2px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.2);
+  backdrop-filter: blur(35px) saturate(190%);
+  -webkit-backdrop-filter: blur(35px) saturate(190%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.2),0 12px 35px rgba(0,0,0,.5);
+}
+
+.nav-button {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  border-radius: 13px;
+  padding: 9px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255,255,255,.48);
+  font-size: 9px;
+  transition: .2s;
+}
+
+.nav-button .nav-icon {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.nav-button.active {
+  color: white;
+  background: rgba(255,255,255,.10);
 }
 
 .player {
   position: fixed;
-  z-index: 10;
-  bottom: 20px;
+  z-index: 30;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(700px, 92%);
-  min-height: 83px;
-  border-radius: 22px;
-  padding: 13px 17px;
+  width: min(700px,92%);
+  min-height: 75px;
+  border-radius: 20px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   background: rgba(255,255,255,.055);
   border: 1px solid rgba(255,255,255,.24);
   backdrop-filter: blur(45px) saturate(190%);
   -webkit-backdrop-filter: blur(45px) saturate(190%);
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.23),
-    0 15px 50px rgba(0,0,0,.65);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.22),0 15px 45px rgba(0,0,0,.65);
+}
+
+.player .cover {
+  width: 44px;
+  height: 44px;
 }
 
 .player-info {
@@ -364,14 +428,14 @@ button {
 }
 
 .player-info h3 {
-  font-size: 12px;
+  font-size: 11px;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .player-info p {
-  color: var(--muted);
+  color: var(--suave);
   font-size: 10px;
   margin-top: 5px;
 }
@@ -379,7 +443,7 @@ button {
 .player button {
   border: none;
   background: transparent;
-  font-size: 21px;
+  font-size: 20px;
   padding: 5px;
 }
 
@@ -389,45 +453,20 @@ button {
 
 footer {
   text-align: center;
-  color: rgba(255,255,255,.25);
-  font-size: 10px;
-  margin-top: 55px;
+  color: rgba(255,255,255,.24);
+  font-size: 9px;
+  margin-top: 50px;
 }
 
-@media(max-width: 520px) {
-  main {
-    margin-top: 48px;
-  }
-
-  h1 {
-    letter-spacing: -2.5px;
-  }
-
-  .search-area {
-    gap: 8px;
-  }
-
-  .search-box {
-    padding: 0 12px;
-  }
-
-  .upload-btn {
-    padding: 0 13px;
-    font-size: 12px;
-  }
-
-  .audio-card {
-    gap: 10px;
-    padding: 12px;
-  }
-
-  .delete-btn {
-    font-size: 17px;
-  }
-
-  .player {
-    bottom: 12px;
-  }
+@media(max-width:520px) {
+  main { margin-top: 43px; }
+  h1 { letter-spacing: -2.5px; }
+  .search-area { gap: 7px; }
+  .search-box { padding: 0 11px; }
+  .add-button { padding: 0 11px; font-size: 11px; }
+  .audio-card { gap: 9px; padding: 11px; }
+  .navigation { bottom: 100px; }
+  .player { bottom: 12px; }
 }
 </style>
 </head>
@@ -436,234 +475,360 @@ footer {
 
 <header>
   <div class="logo">Sound<span>Zyvon</span></div>
-  <div class="status">● AUDIO SPACE</div>
+  <div class="status">● ESPAÇO DE ÁUDIO</div>
 </header>
 
 <main>
 
-  <section class="hero">
-    <div class="eyebrow">YOUR PERSONAL AUDIO LIBRARY</div>
-    <h1>Your audio<br><span>space.</span></h1>
-    <p class="description">
-      Seus áudios, organizados em um só lugar.<br>
-      Uma experiência simples e elegante.
-    </p>
-  </section>
+<!-- INÍCIO -->
+<section class="page active" id="inicio">
+  <div class="eyebrow">SUA BIBLIOTECA PESSOAL</div>
+  <h1>Seu espaço<br><span>de áudio.</span></h1>
+  <p class="description">
+    Seus áudios, organizados em um só lugar.<br>
+    Uma experiência simples e elegante.
+  </p>
 
-  <section class="search-area">
+  <div class="search-area">
     <div class="search-box glass">
       <span>⌕</span>
-      <input id="search" type="text" placeholder="Search your audios...">
+      <input id="search" placeholder="Buscar seus áudios...">
     </div>
-
-    <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
-      + Add audio
-    </button>
-
-    <input
-      id="fileInput"
-      type="file"
-      accept="audio/*"
-      multiple
-      hidden
-    >
-  </section>
-
-  <div class="section-heading">
-    <h2>Your library</h2>
-    <span class="counter" id="counter">0 audios</span>
+    <button class="add-button" onclick="abrirSeletor()">+ Adicionar</button>
+    <input id="fileInput" type="file" accept="audio/*" multiple hidden>
   </div>
 
-  <section class="audio-list" id="audioList">
-    <div class="empty">
-      <strong>Your library is empty.</strong>
-      Adicione seu primeiro áudio para começar.
-    </div>
-  </section>
+  <div class="section-heading">
+    <h2>Adicionados recentemente</h2>
+    <span class="counter" id="counter">0 áudios</span>
+  </div>
 
-  <footer>
-    SOUNDZYVON · YOUR SOUND, YOUR SPACE.
-  </footer>
+  <div class="audio-list" id="homeList"></div>
+  <footer>SOUNDZYVON · SEU SOM, SEU ESPAÇO.</footer>
+</section>
+
+<!-- BIBLIOTECA -->
+<section class="page" id="biblioteca">
+  <h2 class="page-title">Biblioteca</h2>
+  <p class="page-description">Todos os seus áudios em um só lugar.</p>
+  <div class="audio-list" id="libraryList"></div>
+</section>
+
+<!-- FAVORITOS -->
+<section class="page" id="favoritos">
+  <h2 class="page-title">Favoritos</h2>
+  <p class="page-description">Seus áudios favoritos, sempre por perto.</p>
+  <div class="audio-list" id="favoriteList"></div>
+</section>
+
+<!-- RECENTES -->
+<section class="page" id="recentes">
+  <h2 class="page-title">Recentes</h2>
+  <p class="page-description">Os últimos áudios que você reproduziu.</p>
+  <div class="audio-list" id="recentList"></div>
+</section>
+
+<!-- CONFIGURAÇÕES -->
+<section class="page" id="configuracoes">
+  <h2 class="page-title">Configurações</h2>
+  <p class="page-description">Personalize sua experiência no SoundZyvon.</p>
+
+  <div class="setting-card">
+    <h3>Sobre o SoundZyvon</h3>
+    <p>Uma biblioteca pessoal para organizar e reproduzir seus arquivos de áudio.</p>
+  </div>
+
+  <div class="setting-card">
+    <h3>Armazenamento atual</h3>
+    <p id="storageInfo">Nenhum áudio adicionado.</p>
+  </div>
+
+  <div class="setting-card">
+    <h3>Limpar biblioteca</h3>
+    <p>Remove todos os áudios adicionados nesta sessão.</p>
+    <button class="setting-action" onclick="limparBiblioteca()">Limpar biblioteca</button>
+  </div>
+
+  <div class="setting-card">
+    <h3>Versão</h3>
+    <p>SoundZyvon 1.0 · Liquid Glass Edition</p>
+  </div>
+</section>
 
 </main>
 
+<!-- NAVEGAÇÃO -->
+<nav class="navigation">
+  <button class="nav-button active" data-page="inicio" onclick="navegar('inicio',this)">
+    <span class="nav-icon">⌂</span>
+    <span>Início</span>
+  </button>
+
+  <button class="nav-button" data-page="biblioteca" onclick="navegar('biblioteca',this)">
+    <span class="nav-icon">♫</span>
+    <span>Biblioteca</span>
+  </button>
+
+  <button class="nav-button" data-page="favoritos" onclick="navegar('favoritos',this)">
+    <span class="nav-icon">♡</span>
+    <span>Favoritos</span>
+  </button>
+
+  <button class="nav-button" data-page="recentes" onclick="navegar('recentes',this)">
+    <span class="nav-icon">◷</span>
+    <span>Recentes</span>
+  </button>
+
+  <button class="nav-button" data-page="configuracoes" onclick="navegar('configuracoes',this)">
+    <span class="nav-icon">⚙</span>
+    <span>Ajustes</span>
+  </button>
+</nav>
+
+<!-- PLAYER -->
 <section class="player glass">
-  <div class="cover">
-    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
-      <path d="M9 18V5l12-2v13"/>
-      <circle cx="6" cy="18" r="3"/>
-      <circle cx="18" cy="16" r="3"/>
-    </svg>
-  </div>
+  <div class="cover">♫</div>
 
   <div class="player-info">
-    <h3 id="playerTitle">Nothing playing</h3>
-    <p id="playerSubtitle">Select an audio</p>
+    <h3 id="playerTitle">Nada reproduzindo</h3>
+    <p id="playerSubtitle">Selecione um áudio</p>
   </div>
 
-  <button id="mainPlay" onclick="toggleMainPlay()">▶</button>
-
+  <button id="mainPlay" onclick="alternarReproducao()">▶</button>
   <audio id="audioPlayer"></audio>
 </section>
 
 <script>
 const fileInput = document.getElementById('fileInput');
-const audioList = document.getElementById('audioList');
-const search = document.getElementById('search');
-const counter = document.getElementById('counter');
 const audioPlayer = document.getElementById('audioPlayer');
-
-const playerTitle = document.getElementById('playerTitle');
-const playerSubtitle = document.getElementById('playerSubtitle');
-const mainPlay = document.getElementById('mainPlay');
 
 let audios = [];
 let currentAudio = null;
+let recentes = [];
+let favoritos = new Set();
 
-function formatSize(bytes) {
-  if (bytes < 1024 * 1024) {
-    return (bytes / 1024).toFixed(0) + ' KB';
-  }
+function navegar(page, button) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+
+  document.querySelectorAll('.nav-button').forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+
+  renderizar();
+}
+
+function abrirSeletor() {
+  fileInput.click();
+}
+
+function formatarTamanho(bytes) {
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
   return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
 }
 
 fileInput.addEventListener('change', () => {
-  const selected = Array.from(fileInput.files);
-
-  selected.forEach(file => {
+  Array.from(fileInput.files).forEach(file => {
     if (!file.type.startsWith('audio/')) return;
 
     audios.push({
       id: crypto.randomUUID(),
-      name: file.name,
-      size: file.size,
+      nome: file.name,
+      tamanho: file.size,
       url: URL.createObjectURL(file)
     });
   });
 
   fileInput.value = '';
-  renderAudios();
+  renderizar();
 });
 
-function renderAudios() {
-  const term = search.value.toLowerCase();
+function criarCartao(audio) {
+  const card = document.createElement('article');
+  card.className = 'audio-card';
 
-  const filtered = audios.filter(audio =>
-    audio.name.toLowerCase().includes(term)
-  );
+  const cover = document.createElement('div');
+  cover.className = 'cover';
+  cover.textContent = '♫';
 
-  counter.textContent = audios.length +
-    (audios.length === 1 ? ' audio' : ' audios');
+  const info = document.createElement('div');
+  info.className = 'audio-info';
 
-  if (filtered.length === 0) {
-    audioList.innerHTML = `
-      <div class="empty">
-        <strong>${audios.length ? 'No results found.' : 'Your library is empty.'}</strong>
-        ${audios.length ? 'Tente outra pesquisa.' : 'Adicione seu primeiro áudio para começar.'}
-      </div>`;
+  const nome = document.createElement('h3');
+  nome.textContent = audio.nome;
+
+  const tamanho = document.createElement('p');
+  tamanho.textContent = formatarTamanho(audio.tamanho);
+
+  info.append(nome, tamanho);
+
+  const favorite = document.createElement('button');
+  favorite.className = 'favorite-button' +
+    (favoritos.has(audio.id) ? ' selected' : '');
+  favorite.textContent = favoritos.has(audio.id) ? '♥' : '♡';
+  favorite.title = 'Adicionar aos favoritos';
+  favorite.onclick = () => alternarFavorito(audio.id);
+
+  const play = document.createElement('button');
+  play.className = 'icon-button';
+  play.textContent = currentAudio === audio.id && !audioPlayer.paused ? 'Ⅱ' : '▶';
+  play.onclick = () => reproduzir(audio);
+
+  const excluir = document.createElement('button');
+  excluir.className = 'delete-button';
+  excluir.textContent = '×';
+  excluir.title = 'Excluir áudio';
+  excluir.onclick = () => excluirAudio(audio.id);
+
+  card.append(cover, info, favorite, play, excluir);
+  return card;
+}
+
+function preencherLista(elemento, lista, mensagem) {
+  elemento.innerHTML = '';
+
+  if (lista.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+
+    const strong = document.createElement('strong');
+    strong.textContent = mensagem;
+
+    empty.append(strong);
+    elemento.append(empty);
     return;
   }
 
-  audioList.innerHTML = '';
-
-  filtered.forEach(audio => {
-    const card = document.createElement('article');
-    card.className = 'audio-card';
-
-    const cover = document.createElement('div');
-    cover.className = 'cover';
-    cover.innerHTML = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
-        <path d="M9 18V5l12-2v13"/>
-        <circle cx="6" cy="18" r="3"/>
-        <circle cx="18" cy="16" r="3"/>
-      </svg>`;
-
-    const info = document.createElement('div');
-    info.className = 'audio-info';
-
-    const name = document.createElement('h3');
-    name.textContent = audio.name;
-
-    const size = document.createElement('p');
-    size.textContent = formatSize(audio.size);
-
-    info.append(name, size);
-
-    const play = document.createElement('button');
-    play.className = 'play-btn';
-    play.textContent = currentAudio === audio.id && !audioPlayer.paused ? 'Ⅱ' : '▶';
-    play.onclick = () => playAudio(audio);
-
-    const remove = document.createElement('button');
-    remove.className = 'delete-btn';
-    remove.textContent = '×';
-    remove.title = 'Remove audio';
-    remove.onclick = () => deleteAudio(audio.id);
-
-    card.append(cover, info, play, remove);
-    audioList.appendChild(card);
-  });
+  lista.forEach(audio => elemento.append(criarCartao(audio)));
 }
 
-function playAudio(audio) {
+function renderizar() {
+  const termo = document.getElementById('search').value.toLowerCase();
+
+  const filtrados = audios.filter(a => a.nome.toLowerCase().includes(termo));
+
+  preencherLista(
+    document.getElementById('homeList'),
+    filtrados.slice().reverse().slice(0, 5),
+    'Sua biblioteca está vazia.'
+  );
+
+  preencherLista(
+    document.getElementById('libraryList'),
+    audios.slice().reverse(),
+    'Nenhum áudio adicionado ainda.'
+  );
+
+  preencherLista(
+    document.getElementById('favoriteList'),
+    audios.filter(a => favoritos.has(a.id)),
+    'Você ainda não tem favoritos.'
+  );
+
+  preencherLista(
+    document.getElementById('recentList'),
+    recentes.map(id => audios.find(a => a.id === id)).filter(Boolean),
+    'Nenhum áudio reproduzido recentemente.'
+  );
+
+  document.getElementById('counter').textContent =
+    audios.length + (audios.length === 1 ? ' áudio' : ' áudios');
+
+  const total = audios.reduce((s, a) => s + a.tamanho, 0);
+  document.getElementById('storageInfo').textContent =
+    audios.length + ' áudios · ' + formatarTamanho(total);
+}
+
+function alternarFavorito(id) {
+  if (favoritos.has(id)) favoritos.delete(id);
+  else favoritos.add(id);
+
+  renderizar();
+}
+
+function reproduzir(audio) {
   if (currentAudio === audio.id) {
-    if (audioPlayer.paused) {
-      audioPlayer.play();
-    } else {
-      audioPlayer.pause();
-    }
-  } else {
-    currentAudio = audio.id;
-    audioPlayer.src = audio.url;
-    playerTitle.textContent = audio.name;
-    playerSubtitle.textContent = 'Now playing';
-    audioPlayer.play();
+    alternarReproducao();
+    return;
   }
 
-  updatePlayer();
+  currentAudio = audio.id;
+  audioPlayer.src = audio.url;
+
+  document.getElementById('playerTitle').textContent = audio.nome;
+  document.getElementById('playerSubtitle').textContent = 'Reproduzindo agora';
+
+  recentes = [audio.id, ...recentes.filter(id => id !== audio.id)].slice(0, 20);
+
+  audioPlayer.play().catch(() => {
+    document.getElementById('playerSubtitle').textContent = 'Não foi possível reproduzir';
+  });
+
+  renderizar();
 }
 
-function toggleMainPlay() {
+function alternarReproducao() {
   if (!currentAudio) return;
 
-  if (audioPlayer.paused) {
-    audioPlayer.play();
-  } else {
-    audioPlayer.pause();
-  }
-
-  updatePlayer();
+  if (audioPlayer.paused) audioPlayer.play();
+  else audioPlayer.pause();
 }
 
-function updatePlayer() {
-  mainPlay.textContent = audioPlayer.paused ? '▶' : 'Ⅱ';
-  renderAudios();
+function atualizarPlayer() {
+  document.getElementById('mainPlay').textContent =
+    audioPlayer.paused ? '▶' : 'Ⅱ';
+
+  renderizar();
 }
 
-function deleteAudio(id) {
-  const audio = audios.find(item => item.id === id);
+function excluirAudio(id) {
+  const audio = audios.find(a => a.id === id);
   if (!audio) return;
 
   if (currentAudio === id) {
     audioPlayer.pause();
     audioPlayer.removeAttribute('src');
     currentAudio = null;
-    playerTitle.textContent = 'Nothing playing';
-    playerSubtitle.textContent = 'Select an audio';
-    updatePlayer();
+    document.getElementById('playerTitle').textContent = 'Nada reproduzindo';
+    document.getElementById('playerSubtitle').textContent = 'Selecione um áudio';
   }
 
   URL.revokeObjectURL(audio.url);
-  audios = audios.filter(item => item.id !== id);
-  renderAudios();
+  audios = audios.filter(a => a.id !== id);
+  favoritos.delete(id);
+  recentes = recentes.filter(item => item !== id);
+
+  renderizar();
+  atualizarPlayer();
 }
 
-audioPlayer.addEventListener('play', updatePlayer);
-audioPlayer.addEventListener('pause', updatePlayer);
-audioPlayer.addEventListener('ended', updatePlayer);
+function limparBiblioteca() {
+  if (!audios.length) return;
 
-search.addEventListener('input', renderAudios);
+  if (!confirm('Tem certeza de que deseja remover todos os áudios?')) return;
+
+  audioPlayer.pause();
+  audioPlayer.removeAttribute('src');
+
+  audios.forEach(a => URL.revokeObjectURL(a.url));
+
+  audios = [];
+  recentes = [];
+  favoritos.clear();
+  currentAudio = null;
+
+  document.getElementById('playerTitle').textContent = 'Nada reproduzindo';
+  document.getElementById('playerSubtitle').textContent = 'Selecione um áudio';
+
+  atualizarPlayer();
+}
+
+audioPlayer.addEventListener('play', atualizarPlayer);
+audioPlayer.addEventListener('pause', atualizarPlayer);
+audioPlayer.addEventListener('ended', atualizarPlayer);
+
+document.getElementById('search').addEventListener('input', renderizar);
+
+renderizar();
 </script>
 
 </body>
