@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090c">
+<title>SoundZyvon</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --silver: #dce1e9;
+  --muted: #858b98;
+  --glass: rgba(255,255,255,.055);
+  --border: rgba(255,255,255,.13);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -15%, #303744 0%, transparent 48%),
+    radial-gradient(ellipse at 100% 70%, #151b27 0%, transparent 42%),
+    #08090c;
+  color: #f5f6fa;
+  font-family: Inter, sans-serif;
+  padding: 25px 18px 140px;
+}
+
+.app {
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 38px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(120deg,#fff,#8d96a5,#fff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.logo span {
+  font-weight: 400;
+}
+
+.profile {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(145deg,#515968,#171a21);
+  border: 1px solid #ffffff35;
+  box-shadow: 0 4px 20px #0008;
+}
+
+h1 {
+  font-size: clamp(29px,7vw,40px);
+  letter-spacing: -1.8px;
+  margin-bottom: 9px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.search {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 17px;
+  color: white;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  outline: none;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  font-size: 13px;
+  margin-bottom: 27px;
+  box-shadow: inset 0 1px 0 #ffffff0c, 0 12px 35px #0003;
+}
+
+.search:focus {
+  border-color: #c5cedd80;
+}
+
+.search::placeholder {
+  color: #858b98;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 15px;
+}
+
+.section-title h2 {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.section-title small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.upload {
+  position: relative;
+  border: 1px solid #cbd5e126;
+  background: linear-gradient(135deg,#ffffff12,#ffffff03);
+  border-radius: 23px;
+  padding: 26px 18px;
+  text-align: center;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: inset 0 1px 0 #ffffff16, 0 18px 45px #0004;
+}
+
+.upload-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 12px #ffffff65);
+}
+
+.upload h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.upload p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 17px;
+}
+
+.upload button {
+  border: 1px solid #ffffff55;
+  background: linear-gradient(135deg,#f3f5fa,#929aa8);
+  color: #101218;
+  padding: 12px 20px;
+  border-radius: 13px;
+  font-weight: 750;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 5px 22px #ffffff18;
+}
+
+#audioInput {
+  display: none;
+}
+
+.audio-list {
+  display: grid;
+  gap: 11px;
+}
+
+.audio-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(120deg,#ffffff0c,#ffffff03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset 0 1px 0 #ffffff0c;
+}
+
+.cover {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  background: linear-gradient(145deg,#697382,#202630);
+  border: 1px solid #ffffff25;
+}
+
+.audio-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.audio-info h3 {
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-bottom: 5px;
+}
+
+.audio-info p {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.play {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  border: 1px solid #ffffff45;
+  background: #ffffff12;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.player {
+  position: fixed;
+  bottom: 18px;
+  left: 14px;
+  right: 14px;
+  max-width: 820px;
+  margin: auto;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 21px;
+  border: 1px solid #ffffff2a;
+  background: rgba(24,27,34,.78);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  box-shadow: 0 15px 50px #000a, inset 0 1px 0 #ffffff18;
+}
+
+.player-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-info h4 {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-info p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.player button {
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+audio {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  color: #646b78;
+  font-size: 10px;
+  margin-top: 40px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .audio-card, .upload, .search, .player {
+    animation: appear .5s ease both;
+  }
+
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (min-width: 650px) {
+  body { padding-top: 45px; }
+  .audio-list { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">Sound<span>Zyvon</span></div>
+  <div class="profile">S</div>
+</header>
+
+<main>
+  <h1>Your audio space.</h1>
+  <p class="subtitle">Sua biblioteca de áudio, do seu jeito.</p>
+
+  <input class="search" id="search"
+    placeholder="⌕  Pesquisar seus áudios...">
+
+  <div class="section-title">
+    <h2>Biblioteca</h2>
+    <small id="count">0 arquivos</small>
+  </div>
+
+  <section class="upload">
+    <div class="upload-icon">♫</div>
+    <h3>Adicione seus áudios</h3>
+    <p>Selecione arquivos do seu dispositivo.</p>
+    <button onclick="document.getElementById('audioInput').click()">
+      + Adicionar áudio
+    </button>
+    <input type="file" id="audioInput" accept="audio/*" multiple>
+  </section>
+
+  <div class="section-title">
+    <h2>Seus arquivos</h2>
+    <small>RECENTES</small>
+  </div>
+
+  <section class="audio-list" id="audioList">
+    <div class="empty" style="grid-column:1/-1">
+      Sua biblioteca está vazia.<br>
+      Adicione seu primeiro áudio.
+    </div>
+  </section>
+</main>
+
+<footer> SOUNDZYVON · YOUR PERSONAL AUDIO LIBRARY </footer>
+</div>
+
+<div class="player">
+  <div class="cover">♫</div>
+  <div class="player-info">
+    <h4 id="nowPlaying">Nenhum áudio selecionado</h4>
+    <p id="playerStatus">SoundZyvon Player</p>
+  </div>
+  <button id="toggle" aria-label="Reproduzir ou pausar">▶</button>
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+const input = document.getElementById('audioInput');
+const list = document.getElementById('audioList');
+const search = document.getElementById('search');
+const audio = document.getElementById('audio');
+const toggle = document.getElementById('toggle');
+const nowPlaying = document.getElementById('nowPlaying');
+const statusText = document.getElementById('playerStatus');
+const count = document.getElementById('count');
+
+let files = [];
+let current = null;
+
+function formatSize(bytes) {
+  return bytes < 1024 * 1024
+    ? (bytes / 1024).toFixed(0) + ' KB'
+    : (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+function render() {
+  const query = search.value.toLowerCase();
+  const filtered = files.filter(file =>
+    file.name.toLowerCase().includes(query)
+  );
+
+  count.textContent = files.length + (files.length === 1 ? ' arquivo' : ' arquivos');
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty" style="grid-column:1/-1">
+      ${files.length ? 'Nenhum resultado encontrado.' : 'Sua biblioteca está vazia.<br>Adicione seu primeiro áudio.'}
+    </div>`;
+    return;
+  }
+
+  list.innerHTML = '';
+
+  filtered.forEach(file => {
+    const index = files.indexOf(file);
+    const card = document.createElement('div');
+    card.className = 'audio-card';
+
+    const cover = document.createElement('div');
+    cover.className = 'cover';
+    cover.textContent = '♫';
+
+    const info = document.createElement('div');
+    info.className = 'audio-info';
+
+    const title = document.createElement('h3');
+    title.textContent = file.name;
+
+    const details = document.createElement('p');
+    details.textContent = formatSize(file.size);
+
+    info.append(title, details);
+
+    const button = document.createElement('button');
+    button.className = 'play';
+    button.textContent = current === index && !audio.paused ? 'Ⅱ' : '▶';
+    button.setAttribute('aria-label', 'Reproduzir ' + file.name);
+    button.onclick = () => playFile(index);
+
+    card.append(cover, info, button);
+    list.append(card);
+  });
+}
+
+function playFile(index) {
+  if (current === index) {
+    if (audio.paused) audio.play();
+    else audio.pause();
+  } else {
+    current = index;
+    audio.src = URL.createObjectURL(files[index]);
+    audio.play();
+    nowPlaying.textContent = files[index].name;
+    statusText.textContent = 'Reproduzindo agora';
+  }
+  updatePlayer();
+}
+
+function updatePlayer() {
+  toggle.textContent = audio.paused ? '▶' : 'Ⅱ';
+  render();
+}
+
+input.addEventListener('change', event => {
+  const selected = Array.from(event.target.files);
+  files.push(...selected);
+  render();
+  event.target.value = '';
+});
+
+search.addEventListener('input', render);
+
+toggle.onclick = () => {
+  if (current === null) return;
+  if (audio.paused) audio.play();
+  else audio.pause();
+  updatePlayer();
+};
+
+audio.addEventListener('play', updatePlayer);
+audio.addEventListener('pause', updatePlayer);
+
+audio.addEventListener('ended', () => {
+  statusText.textContent = 'Áudio finalizado';
+  updatePlayer();
+});
+</script>
+</body>
+</html>
